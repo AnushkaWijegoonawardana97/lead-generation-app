@@ -9,14 +9,12 @@ import time
 import re
 from typing import Optional
 from selenium import webdriver
-from selenium.webdriver.chrome.service import Service
 from selenium.webdriver.chrome.options import Options
 from selenium.webdriver.common.by import By
 from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.common.exceptions import TimeoutException, NoSuchElementException
-from webdriver_manager.chrome import ChromeDriverManager
 
 from config.settings import SCRAPING, USER_AGENTS, LEAD_CRITERIA
 from config.countries import get_category_for_day
@@ -54,8 +52,9 @@ class GoogleMapsScraper:
         options.add_experimental_option("excludeSwitches", ["enable-automation"])
         options.add_experimental_option("useAutomationExtension", False)
 
-        service = Service(ChromeDriverManager().install())
-        self.driver = webdriver.Chrome(service=service, options=options)
+        # Selenium 4.6+ has built-in driver management - no need for webdriver_manager
+        # Just call Chrome() without a service and Selenium handles driver automatically
+        self.driver = webdriver.Chrome(options=options)
         self.driver.execute_script(
             "Object.defineProperty(navigator, 'webdriver', {get: () => undefined})"
         )

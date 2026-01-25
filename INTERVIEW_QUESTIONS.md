@@ -1,89 +1,81 @@
 # Interview Questions - Lead Generation App
 
-## Questions to Clarify Requirements
+## Status: COMPLETED
+
+All critical questions have been answered. The application has been built.
+
+---
+
+## Answers Received
+
+| Question | Answer |
+|----------|--------|
+| Company/brand name | **Helixya** |
+| Package pricing | **Contact for pricing** (to be configured later) |
+| Minimum Google rating | **3.0+ stars** (above 3) |
+| Minimum reviews | **No minimum** |
+| Target cities | **Any city** (system rotates through major cities) |
+| Business categories | **All allowed** |
+| Dashboard authentication | **Yes** (username/password) |
+| Contact details | **Placeholders** (to be configured in settings.py) |
+
+---
+
+## Configuration File
+
+To update company contact details, edit: `config/settings.py`
+
+```python
+COMPANY_INFO = {
+    "name": "Helixya",
+    "email": "contact@helixya.com",  # Update this
+    "phone": "+1-XXX-XXX-XXXX",  # Update this
+    "whatsapp": "+1-XXX-XXX-XXXX",  # Update this
+    "website": "https://helixya.com",  # Update this
+    "sender_name": "Team Helixya",  # Update this
+}
+```
+
+---
+
+## Original Questions (For Reference)
 
 ### Business Information (For Email Templates)
 
 1. **What is your company/brand name?**
-   - This will be used in all outreach materials
+   - Answer: Helixya
 
 2. **What contact information should be included in emails?**
-   - Your name
-   - Your email address
-   - Your phone number
-   - Your website (if any)
-   - Your WhatsApp number
+   - Answer: Using placeholders (to be configured)
 
 3. **What are your package prices?**
-   - Single-page landing page: $___
-   - 5-page website package: $___
-   - Social media package: $___
-   - Or do you prefer "Contact for pricing"?
+   - Answer: "Contact for pricing" (to be updated later)
 
 ### Lead Criteria
 
 4. **What minimum Google rating should a business have?**
-   - 3.5+ stars?
-   - 4.0+ stars?
-   - 4.5+ stars?
+   - Answer: 3.0+ stars
 
 5. **What minimum number of reviews should a business have?**
-   - Any number?
-   - At least 10 reviews?
-   - At least 50 reviews?
+   - Answer: No minimum
 
 6. **Any specific business categories/industries to focus on?**
-   - Restaurants?
-   - Retail?
-   - Healthcare?
-   - Professional services?
-   - All types?
+   - Answer: All types allowed
 
 7. **Any business categories to AVOID?**
+   - Answer: None
 
 ### Technical Preferences
 
 8. **For specific cities in each country, do you have preferences?**
-   - Sri Lanka: Colombo? Other cities?
-   - USA: Which cities?
-   - UK: London? Other cities?
-   - Dubai: Dubai city only?
-   - Australia: Which cities?
-   - Canada: Which cities?
+   - Answer: Any city (system rotates through major cities)
 
 9. **Do you want the dashboard to have authentication (login)?**
-   - Yes, with username/password
-   - No, it's for personal use only
+   - Answer: Yes, with username/password
 
 10. **How should the CLI script be scheduled?**
-    - Manual run each day?
-    - Set up with cron/task scheduler?
-
-### Output Preferences
-
-11. **For the generated emails, do you want:**
-    - One template that works for all?
-    - Separate templates for each service (landing page, 5-page, social media)?
-    - Both?
-
-12. **Should WhatsApp messages be shorter versions of emails or different content?**
-
-13. **For the Claude prompts, what style of landing page do you prefer?**
-    - Modern/minimal?
-    - Bold/colorful?
-    - Professional/corporate?
-    - Industry-specific styles?
-
-### Additional Features
-
-14. **Do you want to track when you've contacted leads?**
-    - Just a status flag (contacted/not contacted)?
-    - Full history with dates and notes?
-
-15. **Any language preferences for different countries?**
-    - All English?
-    - Local languages for some countries?
+    - Answer: Manual run (can be automated with cron)
 
 ---
 
-*Please answer these questions so I can finalize the plan and begin implementation.*
+*Implementation complete. See README.md for usage instructions.*

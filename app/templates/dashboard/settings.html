@@ -1,0 +1,159 @@
+{% extends "base.html" %}
+
+{% block title %}Settings{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <h1 class="h3 mb-4">Settings</h1>
+
+    <div class="row g-4">
+        <!-- Company Information -->
+        <div class="col-lg-6">
+            <div class="card">
+                <div class="card-header">
+                    <i class="bi bi-building me-2"></i>Company Information
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-info">
+                        <i class="bi bi-info-circle me-2"></i>
+                        Edit <code>config/settings.py</code> to update these values.
+                    </div>
+                    <table class="table table-borderless">
+                        <tr>
+                            <th width="40%">Company Name</th>
+                            <td>{{ company.name }}</td>
+                        </tr>
+                        <tr>
+                            <th>Email</th>
+                            <td>{{ company.email }}</td>
+                        </tr>
+                        <tr>
+                            <th>Phone</th>
+                            <td>{{ company.phone }}</td>
+                        </tr>
+                        <tr>
+                            <th>WhatsApp</th>
+                            <td>{{ company.whatsapp }}</td>
+                        </tr>
+                        <tr>
+                            <th>Website</th>
+                            <td>{{ company.website }}</td>
+                        </tr>
+                        <tr>
+                            <th>Sender Name</th>
+                            <td>{{ company.sender_name }}</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Lead Criteria -->
+        <div class="col-lg-6">
+            <div class="card">
+                <div class="card-header">
+                    <i class="bi bi-filter me-2"></i>Lead Criteria
+                </div>
+                <div class="card-body">
+                    <table class="table table-borderless">
+                        <tr>
+                            <th width="50%">Minimum Rating</th>
+                            <td>{{ criteria.min_rating }}+ stars</td>
+                        </tr>
+                        <tr>
+                            <th>Minimum Reviews</th>
+                            <td>{{ criteria.min_reviews or 'No minimum' }}</td>
+                        </tr>
+                        <tr>
+                            <th>Leads Per Country</th>
+                            <td>{{ criteria.leads_per_country }} per day</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Packages -->
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <i class="bi bi-box-seam me-2"></i>Service Packages
+                </div>
+                <div class="card-body">
+                    <div class="row g-4">
+                        {% for key, package in packages.items() %}
+                        <div class="col-md-6 col-lg-3">
+                            <div class="border rounded p-3 h-100">
+                                <h5>{{ package.name }}</h5>
+                                <p class="text-muted small">{{ package.description }}</p>
+                                <ul class="small mb-3">
+                                    {% for feature in package.features %}
+                                    <li>{{ feature }}</li>
+                                    {% endfor %}
+                                </ul>
+                                <div class="fw-bold text-primary">{{ package.price }}</div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CLI Commands Reference -->
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <i class="bi bi-terminal me-2"></i>CLI Commands Reference
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Command</th>
+                                    <th>Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><code>python cli.py run-daily</code></td>
+                                    <td>Run daily lead generation for all countries</td>
+                                </tr>
+                                <tr>
+                                    <td><code>python cli.py run --country "Sri Lanka"</code></td>
+                                    <td>Run for a specific country</td>
+                                </tr>
+                                <tr>
+                                    <td><code>python cli.py generate-emails --date today</code></td>
+                                    <td>Generate email content for today's leads</td>
+                                </tr>
+                                <tr>
+                                    <td><code>python cli.py generate-prompts --lead-id 1</code></td>
+                                    <td>Generate Claude prompts for a specific lead</td>
+                                </tr>
+                                <tr>
+                                    <td><code>python cli.py dashboard</code></td>
+                                    <td>Start the web dashboard</td>
+                                </tr>
+                                <tr>
+                                    <td><code>python cli.py export --format csv</code></td>
+                                    <td>Export leads to CSV</td>
+                                </tr>
+                                <tr>
+                                    <td><code>python cli.py list --country "United States"</code></td>
+                                    <td>List leads from a specific country</td>
+                                </tr>
+                                <tr>
+                                    <td><code>python cli.py stats</code></td>
+                                    <td>Show lead generation statistics</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

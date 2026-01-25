@@ -6,36 +6,52 @@ A Python/Flask-based lead generation application that automatically finds local 
 
 ---
 
-## 2. Target Countries
+## 2. Company Information
 
-| # | Country | Daily Leads |
-|---|---------|-------------|
-| 1 | Sri Lanka | 1 |
-| 2 | United States | 1 |
-| 3 | United Kingdom | 1 |
-| 4 | Dubai (UAE) | 1 |
-| 5 | Australia | 1 |
-| 6 | Canada | 1 |
+| Field | Value |
+|-------|-------|
+| **Company Name** | Helixya |
+| **Contact Email** | TBD - To be configured |
+| **Contact Phone** | TBD - To be configured |
+| **WhatsApp** | TBD - To be configured |
+| **Website** | TBD - To be configured |
+
+---
+
+## 3. Target Countries
+
+| # | Country | Daily Leads | Sample Cities |
+|---|---------|-------------|---------------|
+| 1 | Sri Lanka | 1 | Colombo, Kandy, Galle |
+| 2 | United States | 1 | New York, Los Angeles, Miami, Houston |
+| 3 | United Kingdom | 1 | London, Manchester, Birmingham |
+| 4 | Dubai (UAE) | 1 | Dubai, Abu Dhabi |
+| 5 | Australia | 1 | Sydney, Melbourne, Brisbane |
+| 6 | Canada | 1 | Toronto, Vancouver, Montreal |
 
 **Total Daily Leads: 6 businesses**
 
 ---
 
-## 3. Lead Criteria
+## 4. Lead Criteria
 
 ### Must Have:
-- Good Google Business rating (threshold to be defined - e.g., 4.0+ stars)
-- Minimum number of reviews (to be defined)
+- Google Business rating: **3.0+ stars** (above 3)
+- Minimum number of reviews: **No minimum** (any number of reviews)
 - Contact information available (phone, email, or social media)
+- Business categories: **All categories allowed** (no restrictions)
 
 ### Target Businesses (one of these conditions):
 - No website at all
 - Website link is broken/404
 - Low-quality website (basic indicators: no SSL, not mobile-friendly, very basic template)
 
+### Target Cities:
+Any major cities in each country (system will rotate through major cities automatically)
+
 ---
 
-## 4. Data Points to Collect
+## 5. Data Points to Collect
 
 | Field | Required | Description |
 |-------|----------|-------------|
@@ -60,7 +76,7 @@ A Python/Flask-based lead generation application that automatically finds local 
 
 ---
 
-## 5. Services to Pitch
+## 6. Services to Pitch
 
 ### Package Offerings:
 
@@ -69,7 +85,7 @@ A Python/Flask-based lead generation application that automatically finds local 
 - Mobile responsive
 - Contact form
 - Basic SEO
-- **Price: TBD**
+- **Price: Contact for pricing** (to be configured later)
 
 #### 2. 5-Page Website Package
 - Homepage
@@ -79,18 +95,18 @@ A Python/Flask-based lead generation application that automatically finds local 
 - Additional page (client's choice)
 - Mobile responsive
 - Basic SEO
-- **Price: TBD**
+- **Price: Contact for pricing** (to be configured later)
 
 #### 3. Business Application
 - Custom web/mobile application
 - Based on business requirements
-- **Price: Custom quote**
+- **Price: Contact for pricing**
 
 #### 4. Social Media Package
 - Social media setup/optimization
 - Content calendar
 - Management services
-- **Price: TBD**
+- **Price: Contact for pricing** (to be configured later)
 
 #### 5. Custom Solutions
 - Custom website requirements
@@ -100,16 +116,17 @@ A Python/Flask-based lead generation application that automatically finds local 
 
 ---
 
-## 6. Technical Architecture
+## 7. Technical Architecture
 
-### 6.1 Tech Stack
+### 7.1 Tech Stack
 - **Backend:** Python 3.x, Flask
 - **Database:** SQLite (lightweight, no setup required)
 - **Frontend Dashboard:** Flask templates with Bootstrap/Tailwind CSS
 - **Scraping:** Selenium/Playwright + BeautifulSoup (for Google Maps)
 - **CLI:** Click or argparse
+- **Authentication:** Flask-Login (simple username/password)
 
-### 6.2 Project Structure
+### 7.2 Project Structure
 ```
 lead-generation-app/
 ├── app/
@@ -155,7 +172,7 @@ lead-generation-app/
 └── README.md
 ```
 
-### 6.3 Core Components
+### 7.3 Core Components
 
 #### A. Lead Scraper (`services/scraper.py`)
 - Uses Google Maps search
@@ -189,7 +206,7 @@ lead-generation-app/
 
 ---
 
-## 7. CLI Commands
+## 8. CLI Commands
 
 ```bash
 # Run daily lead generation for all countries
@@ -213,7 +230,7 @@ python cli.py export --format csv --date-range "2024-01-01:2024-01-31"
 
 ---
 
-## 8. Google Maps Scraping Strategy
+## 9. Google Maps Scraping Strategy
 
 ### Approach (Free, No API):
 1. Use Selenium/Playwright to automate Google Maps searches
@@ -243,7 +260,7 @@ python cli.py export --format csv --date-range "2024-01-01:2024-01-31"
 
 ---
 
-## 9. Email Template Structure
+## 10. Email Template Structure
 
 ### Template Variables:
 - `{{business_name}}`
@@ -269,7 +286,7 @@ python cli.py export --format csv --date-range "2024-01-01:2024-01-31"
 
 ---
 
-## 10. Claude Prompt Template Structure
+## 11. Claude Prompt Template Structure
 
 ### For Landing Page Generation:
 ```
@@ -298,7 +315,13 @@ Social Media Links:
 
 ---
 
-## 11. Dashboard Features
+## 12. Dashboard Features
+
+### Authentication:
+- **Required:** Yes
+- Simple username/password login
+- Default credentials: `admin` / `admin` (change on first login)
+- Session-based authentication using Flask-Login
 
 ### Views:
 1. **Dashboard Home** - Summary stats, recent leads
@@ -317,7 +340,7 @@ Social Media Links:
 
 ---
 
-## 12. Data Storage
+## 13. Data Storage
 
 ### SQLite Tables:
 1. **leads** - Main lead information
@@ -327,13 +350,22 @@ Social Media Links:
 
 ---
 
-## 13. Questions to Clarify
+## 14. Confirmed Requirements
 
-See interview section below for questions that need answers before implementation.
+| Requirement | Value | Status |
+|-------------|-------|--------|
+| Company Name | Helixya | Confirmed |
+| Contact Details | To be configured in settings | Pending |
+| Package Pricing | Contact for pricing (configurable later) | Confirmed |
+| Min Google Rating | 3.0+ stars | Confirmed |
+| Min Reviews | No minimum | Confirmed |
+| Target Cities | Any major cities (rotating) | Confirmed |
+| Business Categories | All categories | Confirmed |
+| Dashboard Auth | Yes - username/password | Confirmed |
 
 ---
 
-## 14. Implementation Phases
+## 15. Implementation Phases
 
 ### Phase 1: Core Setup
 - [ ] Project structure setup
@@ -367,7 +399,7 @@ See interview section below for questions that need answers before implementatio
 
 ---
 
-## 15. Risk Considerations
+## 16. Risk Considerations
 
 1. **Google Maps Scraping**: May be blocked; need robust error handling
 2. **Rate Limiting**: Need to be careful not to trigger blocks
@@ -376,7 +408,7 @@ See interview section below for questions that need answers before implementatio
 
 ---
 
-## 16. Future Enhancements (Out of Scope for MVP)
+## 17. Future Enhancements (Out of Scope for MVP)
 
 - Automated email sending
 - CRM integration
@@ -387,6 +419,9 @@ See interview section below for questions that need answers before implementatio
 
 ---
 
-*Document Version: 1.0*
+---
+
+*Document Version: 1.1*
 *Created: January 2025*
-*Status: Draft - Pending Clarifications*
+*Last Updated: January 2025*
+*Status: Ready for Implementation - Core requirements confirmed*

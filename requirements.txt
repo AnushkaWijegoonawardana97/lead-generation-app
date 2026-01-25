@@ -12,7 +12,7 @@ SQLAlchemy==2.0.23
 selenium==4.16.0
 webdriver-manager==4.0.1
 beautifulsoup4==4.12.2
-requests==2.31.0
+requests==2.32.4
 
 # CLI
 click==8.1.7

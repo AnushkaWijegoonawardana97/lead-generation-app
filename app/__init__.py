@@ -5,6 +5,7 @@ from flask import Flask
 from flask_sqlalchemy import SQLAlchemy
 from flask_login import LoginManager
 import os
+from pathlib import Path
 
 db = SQLAlchemy()
 login_manager = LoginManager()
@@ -14,9 +15,19 @@ def create_app():
     """Create and configure the Flask application."""
     app = Flask(__name__)
 
+    # Get the base directory
+    base_dir = Path(__file__).resolve().parent.parent
+
+    # Ensure data directory exists
+    data_dir = base_dir / "data"
+    data_dir.mkdir(parents=True, exist_ok=True)
+
+    # Database path
+    db_path = data_dir / "leads.db"
+
     # Configuration
     app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", "change-this-secret-key")
-    app.config["SQLALCHEMY_DATABASE_URI"] = f"sqlite:///{os.path.join(os.path.dirname(os.path.dirname(__file__)), 'data', 'leads.db')}"
+    app.config["SQLALCHEMY_DATABASE_URI"] = f"sqlite:///{db_path}"
     app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
     # Initialize extensions
